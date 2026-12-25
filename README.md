@@ -1,6 +1,8 @@
-![Second Look by Yehan Namarathna. A chart of 1,200 simulated fashion predictions at a 70% confidence cutoff.](cover.svg)
+[![Second Look by Yehan Namarathna. A chart of 1,200 simulated fashion predictions at a 70% confidence cutoff.](cover.svg)](https://yehann-dev.github.io/second-look/)
 
 # Second Look
+
+[**▶ Open the live demo**](https://yehann-dev.github.io/second-look/)　 · 　[100 reviews](https://yehann-dev.github.io/second-look/#limit)　 · 　[Missed at 70%](https://yehann-dev.github.io/second-look/#missed)　 · 　[90% by class](https://yehann-dev.github.io/second-look/#strict)
 
 **A model tags 1,200 items in a fashion catalogue. Your team can check 100. Which ones do you send back for a second look?**
 
@@ -14,10 +16,10 @@ Second Look lets you test a review policy on labelled classification results. Yo
 
 ## Try it in a minute
 
-1. [Download the project](https://github.com/YehanN-dev/second-look/archive/refs/heads/main.zip), extract it and open `index.html` in a modern browser. There is no install step.
+1. [Start in your browser](https://yehann-dev.github.io/second-look/) or [download the project](https://github.com/YehanN-dev/second-look/archive/refs/heads/main.zip), extract it and open `index.html` offline.
 2. Select **Fit to limit** with the default capacity of 100. The cutoff moves to 40%. The queue contains 99 items, including 66 mistakes.
 3. Open **Missed errors**. The most confident mistakes appear first. Search for a label or switch to **By class** to compare predicted categories.
-4. Raise the cutoff to 70% and compare the workload. **Export queue** saves every flagged row, even if you have filtered the table.
+4. Raise the cutoff to 90%. The comparison below the chart shows how many extra reviews and errors flagged that adds against the 70% baseline. **Export queue** saves every flagged row, even if you have filtered the table.
 
 ## What the demo shows
 
