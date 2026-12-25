@@ -77,6 +77,7 @@ function filterRows() {
   } else list = results.queue;
   if (term) list = list.filter(r => [r.predicted, r.id, r.actual].some(v => v?.toLowerCase().includes(term)));
   renderTable();
+  updateComparison();
 }
 
 function renderTable() {
@@ -132,6 +133,8 @@ function loadRun(data, name) {
   $('#reset').hidden = !name;
   $('#capacity').max = rows.length;
   $('#capacity').value = Math.min(100, rows.length);
+  switches.hidden = Boolean(name);
+  reference = engine.evaluate(rows, 70);
   slider.value = 70;
   resetView('queue');
   calculate(true);
@@ -211,4 +214,57 @@ $('#file').onchange = async event => {
     text('#error', error.message);
   }
 };
+// The profile links open named experiments on the seeded data only.
+const experiments = new Map([
+  ['limit', { label: '100 reviews', cutoff: () => engine.fitBudget(rows, 100), view: 'queue' }],
+  ['missed', { label: 'Missed at 70%', cutoff: () => 70, view: 'missed' }],
+  ['strict', { label: '90% by class', cutoff: () => 90, view: 'class' }]
+]);
+const switches = document.createElement('div');
+switches.className = 'actions';
+switches.style.marginBottom = '18px';
+switches.setAttribute('role', 'group');
+switches.setAttribute('aria-label', 'Demo scenarios');
+$('.deck').before(switches);
+const delta = document.createElement('small');
+delta.style.marginTop = '6px';
+delta.setAttribute('aria-live', 'polite');
+$('#insight').after(delta);
+let reference;
+function updateComparison() {
+  if (!reference) return;
+  const work = results.queue.length - reference.queue.length;
+  const found = results.caught - reference.caught;
+  const change = n => n > 0 ? '+' + num(n) : num(n);
+  delta.textContent = slider.valueAsNumber === 70
+    ? 'Move the cutoff to compare the workload and errors flagged with this 70% baseline.'
+    : 'Compared with 70%  ·  Reviews ' + change(work) + '  ·  Errors flagged ' + change(found);
+  for (const button of switches.children) {
+    const task = experiments.get(button.dataset.experiment);
+    const active = !switches.hidden && task.view === view && task.cutoff() === slider.valueAsNumber;
+    button.setAttribute('aria-pressed', String(active));
+    button.classList.toggle('primary', active);
+  }
+}
+function runExperiment(key) {
+  const task = experiments.get(key);
+  if (!task || switches.hidden) return;
+  $('#capacity').value = 100;
+  slider.value = task.cutoff();
+  resetView(task.view);
+  calculate();
+  if (key === 'limit') text('#notice', num(results.queue.length) + ' of 100 review slots used.');
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    $('.metrics').animate([{ opacity: .55 }, { opacity: 1 }], { duration: 280 });
+  }
+}
+for (const [key, task] of experiments) {
+  const button = document.createElement('button');
+  button.textContent = task.label;
+  button.dataset.experiment = key;
+  button.onclick = () => runExperiment(key);
+  switches.append(button);
+}
 loadRun(rows);
+runExperiment(location.hash.slice(1));
+window.addEventListener('hashchange', () => runExperiment(location.hash.slice(1)));
