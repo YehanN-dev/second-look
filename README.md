@@ -4,7 +4,7 @@
 
 **A model tags 1,200 items in a fashion catalogue. Your team can check 100. Which ones do you send back for a second look?**
 
-In my final year project, [DermaAI](https://github.com/YehanN-dev/DermaAI_DiagnosticTool_PUSL3190/blob/main/MODEL_CARD.md), the last training step raised overall accuracy from 61.7% to 64.2% while melanoma recall fell from 66.3% to 43.5%. Reading those two numbers together changed the question I wanted to ask. **Which mistakes would we miss if we only looked at the headline score?**
+In my final year project, [DermaAI](https://github.com/YehanN-dev/DermaAI_DiagnosticTool_PUSL3190/blob/master/MODEL_CARD.md), the last training step raised overall accuracy from 61.7% to 64.2% while melanoma recall fell from 66.3% to 43.5%. Reading those two numbers together changed the question I wanted to ask. **Which mistakes would we miss if we only looked at the headline score?**
 
 I chose fashion for a separate experiment. A blazer can look like a jacket. A model can assign the wrong label with a very high score. If a team only checks uncertain items, how many confident mistakes get through?
 
