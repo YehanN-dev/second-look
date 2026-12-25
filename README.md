@@ -6,7 +6,9 @@
 
 In my final year project, [DermaAI](https://github.com/YehanN-dev/DermaAI_DiagnosticTool_PUSL3190/blob/main/MODEL_CARD.md), the last training step raised overall accuracy from 61.7% to 64.2% while melanoma recall fell from 66.3% to 43.5%. Reading those two numbers together changed the question I wanted to ask. **Which mistakes would we miss if we only looked at the headline score?**
 
-My [outfit recommendation project](https://github.com/YehanN-dev/Outfit-Recommendation-System) gave me a setting for a separate experiment. A blazer can look like a jacket. A model can assign the wrong label with a very high score. If a team only checks uncertain items, how many confident mistakes get through?
+I chose fashion for a separate experiment. A blazer can look like a jacket. A model can assign the wrong label with a very high score. If a team only checks uncertain items, how many confident mistakes get through?
+
+For related work, see [ardagun’s outfit recommendation system](https://github.com/ardagun/Outfit-Recommendation-System), which I forked on GitHub. Second Look generates its own simulated predictions in [demo.js](demo.js).
 
 Second Look lets you test a review policy on labelled classification results. You can see how many errors it flags, which errors slip through, and how much work it creates for a team.
 
