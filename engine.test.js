@@ -66,6 +66,20 @@ test('CSV supports BOM, reordered columns, commas, quotes and line breaks', () =
   assert.deepEqual(parseCSV(toCSV(rows)), rows);
 });
 
+test('tiny confidence scores survive queue export and reimport', () => {
+  const rows = parseCSV(header + 'a,x,y,0.0000001\nb,x,x,5E-324\nc,x,y,0e+0\nd,x,y,1e0');
+  assert.deepEqual(rows.map(r => r.confidence), [1e-7, Number.MIN_VALUE, 0, 1]);
+  const { queue } = evaluate(rows, 40);
+  assert.equal(queue.length, 3);
+  assert.deepEqual(parseCSV(toCSV(queue)), queue);
+});
+
+test('rejects malformed exponents, out of range scores and underflow', () => {
+  for (const score of ['1e', '1e+', '-1e-7', '1e-7x', '1.1e0', '1e999', '1e-999', '0x1']) {
+    assert.throws(() => parseCSV(header + 'a,x,y,' + score), /Confidence/);
+  }
+});
+
 test('rejects missing fields, blank scores, invalid values and duplicate IDs', () => {
   for (const bad of ['','1,a,a','1,a,,0.1','1,a,a,','1,a,b,1.2','1,a,a,-.4','1,a,a,NaN',
     '1,a,a,0.2\n1,b,b,0.1','1,a,"bad,0.2','1,"a"x,a,.2','1,a,b,.3,4']) {

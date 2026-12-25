@@ -91,18 +91,18 @@
     <p>Try <b>Fit to limit</b>, then open <b>Missed errors</b>. Start with the most confident mistake. That’s the one I’d want to discuss with the team.</p>
     <p class="signature">Yehan Namarathna</p>
   </dialog>
-  <dialog id="guide">
+  <dialog id="guide" aria-labelledby="guideTitle">
     <form method="dialog"><button aria-label="Close" class="close">×</button></form>
-    <h2>How it works</h2>
+    <h2 id="guideTitle">How it works</h2>
     <p>Start with labelled predictions. Move the cutoff or click the chart to decide which items need a second look. The vertical scale counts predictions in each four percentage point interval.</p>
     <p><b>Coverage</b> is the share accepted automatically. <b>Accepted accuracy</b> measures how many of those predictions match the known label. Scores exactly at the cutoff stay accepted.</p>
     <p><b>Fit to limit</b> finds the highest whole percentage cutoff that fits your review capacity. Tied scores stay together, so some slots can remain empty.</p>
     <p><b>Missed errors</b> are wrong predictions that still pass. Flagging an error does not correct it. Check performance on a separate test set before using any cutoff in practice.</p>
     <p>Demo labels and scores are simulated. This tool evaluates existing predictions and does not train a model.</p>
   </dialog>
-  <dialog id="importer">
+  <dialog id="importer" aria-labelledby="importTitle">
     <form method="dialog"><button aria-label="Close" class="close">×</button></form>
-    <h2>Import predictions</h2>
+    <h2 id="importTitle">Import predictions</h2>
     <p>Use a UTF 8 CSV with unique IDs, two labels and a decimal score from 0 to 1. The column order can vary.</p>
     <pre>id,predicted,actual,confidence
 YN01,Blazer,Jacket,0.67

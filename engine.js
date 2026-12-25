@@ -31,7 +31,12 @@ const engine = (() => {
         if (ids.has(id)) fail('IDs must be unique.');
         ids.add(id);
         const confidence = Number(score);
-        if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(score) || confidence > 1) fail('Confidence must be a decimal between 0 and 1.');
+        // String(number) uses scientific notation for very small exported scores.
+        const decimal = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+        const underflow = confidence === 0 && /[1-9]/.test(score.split(/e/i, 1)[0]);
+        if (!decimal.test(score) || !Number.isFinite(confidence) || confidence > 1 || underflow) {
+          fail('Confidence must be a representable number between 0 and 1.');
+        }
         rows.push({ id, predicted, actual, confidence });
         if (rows.length > MAX_ROWS) fail('Limit the file to 50,000 predictions.');
       }

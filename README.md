@@ -42,7 +42,7 @@ YN01,Blazer,Jacket,0.67
 YN02,Coat,Coat,0.94
 ```
 
-Use UTF 8, at most 5 MB and 50,000 rows, with up to 120 characters per field. Scores are decimal numbers from 0 to 1. Labels are case sensitive after trimming. Use anonymised IDs. Files stay in the browser tab. Exported CSVs remain on your device. Text that could be read as a spreadsheet formula gets a leading apostrophe on export.
+Use UTF 8, at most 5 MB and 50,000 rows, with up to 120 characters per field. Scores range from 0 to 1. Decimal and scientific notation are both supported, so a score of `0.0000001` can also be imported as `1e-7`. Labels are case sensitive after trimming. Use anonymised IDs. Files stay in the browser tab. Exported CSVs remain on your device. Text that could be read as a spreadsheet formula gets a leading apostrophe on export.
 
 ## How the decision works
 
