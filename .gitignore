@@ -1,0 +1,7 @@
+# Keep local predictions and exports out of Git
+*.csv
+*.tsv
+.env*
+node_modules/
+.DS_Store
+Thumbs.db

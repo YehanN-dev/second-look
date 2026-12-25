@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101016">
+  <title>Second Look · Prediction review</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="mark.svg" width="41" height="34" alt="">Second Look</div>
+    <nav>
+      <button class="quiet" id="help"><span aria-hidden="true">ⓘ</span> How it works</button>
+      <a href="https://github.com/YehanN-dev" target="_blank" rel="noopener">Yehan Namarathna <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>Prediction <em>review</em></h1>
+        <div class="source"><span id="dataset">Fashion catalogue</span><span id="kind">Synthetic</span><span id="count"></span></div>
+      </div>
+      <div class="actions">
+        <button id="reset" hidden>Reset demo</button>
+        <button id="upload"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Import CSV</button>
+        <button class="primary" id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export queue</button>
+      </div>
+    </div>
+    <div class="deck">
+      <section class="panel distribution">
+        <div class="chartTitle"><h2>Confidence distribution</h2>
+          <div class="legend"><span>Correct</span><span>Incorrect</span></div>
+        </div>
+        <div class="plot">
+          <div id="grid"></div><div id="bars"></div>
+          <div id="shading"></div><div id="line"><span id="flag"></span></div>
+          <div id="axis"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
+          <div id="tip" hidden></div>
+        </div>
+        <div class="caption" id="insight"></div>
+      </section>
+      <section class="panel control">
+        <div class="controlTop"><label for="cutoff">Confidence cutoff</label><button class="quiet" id="default" aria-label="Reset cutoff to 70 percent">↺ Reset</button></div>
+        <div class="big"><output id="score" for="cutoff">70</output><span>%</span></div>
+        <input type="range" id="cutoff" min="0" max="100" value="70" aria-describedby="rule">
+        <p id="rule">Send predictions below this score for review.</p>
+        <form id="budget">
+          <label for="capacity">Maximum reviews</label>
+          <div><input type="number" id="capacity" min="0" required value="100" step="1"><button>Fit to limit</button></div>
+          <small id="notice" role="status"></small>
+        </form>
+      </section>
+    </div>
+    <section class="panel metrics" aria-label="Cutoff results">
+      <div><h3>For review</h3><strong id="review"></strong><small id="reviewShare"></small></div>
+      <div><h3>Coverage</h3><strong id="coverage"></strong><small id="accepted"></small></div>
+      <div><h3>Accepted accuracy</h3><strong id="accuracy"></strong><small id="baseline"></small></div>
+      <div><h3>Errors flagged</h3><strong id="caught"></strong><small id="caughtShare"></small></div>
+    </section>
+    <section class="panel results" aria-label="Prediction details">
+      <div class="tableHead">
+        <div id="tabs">
+          <button data-view="queue" aria-pressed="true">Review queue</button>
+          <button data-view="missed" aria-pressed="false">Missed errors</button>
+          <button data-view="class" aria-pressed="false">By class</button>
+        </div>
+        <input id="search" type="search" placeholder="Search ID or label" aria-label="Search ID or label">
+      </div>
+      <div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+      <div class="pager"><span id="pageInfo"></span><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div>
+    </section>
+    <footer><span>Built by <a href="https://github.com/YehanN-dev">Yehan Namarathna</a> · Sri Lanka</span><span>Processed in this tab. No uploads.</span></footer>
+  </main>
+  <dialog id="guide">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <h2>How it works</h2>
+    <p>Start with labelled predictions. Move the cutoff or click the chart to decide which items need a second look. The vertical scale counts predictions in each four percentage point interval.</p>
+    <p><b>Coverage</b> is the share accepted automatically. <b>Accepted accuracy</b> measures how many of those predictions match the known label. Scores exactly at the cutoff stay accepted.</p>
+    <p><b>Fit to limit</b> finds the highest whole percentage cutoff that fits your review capacity. Tied scores stay together, so some slots can remain empty.</p>
+    <p><b>Missed errors</b> are wrong predictions that still pass. Flagging an error does not correct it. Check performance on a separate test set before using any cutoff in practice.</p>
+    <p>Demo labels and scores are simulated. This tool evaluates existing predictions and does not train a model.</p>
+  </dialog>
+  <dialog id="importer">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <h2>Import predictions</h2>
+    <p>Use a UTF 8 CSV with unique IDs, two labels and a decimal score from 0 to 1. The column order can vary.</p>
+    <pre>id,predicted,actual,confidence
+YN01,Blazer,Jacket,0.67
+YN02,Coat,Coat,0.94</pre>
+    <p>Up to 50,000 rows or 5 MB. Use anonymised data. Closing or refreshing the tab clears imported rows.</p>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+    <div class="actions"><button id="choose" class="primary">Choose CSV</button><button id="sample">Download sample</button></div>
+    <p id="error" role="alert"></p>
+  </dialog>
+</body>
+</html>

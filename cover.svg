@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="title desc">
+<title id="title">Second Look by Yehan Namarathna</title>
+<desc id="desc">At a 70 percent confidence cutoff, 424 of 1200 synthetic fashion predictions are sent for review. The orange sections represent errors.</desc>
+<defs>
+  <radialGradient id="halo" cx="0.1" cy="0" r=".95"><stop stop-color="#342755"/><stop offset="1" stop-color="#121219"/></radialGradient>
+  <linearGradient id="lav" x2="0" y2="1"><stop stop-color="#ccbfff"/><stop offset="1" stop-color="#9380eb"/></linearGradient>
+</defs>
+<rect width="1200" height="370" rx="26" fill="url(#halo)"/>
+<g transform="translate(74 67)" stroke="#bcacff" stroke-width="3" fill="none">
+<ellipse rx="27" ry="12" transform="rotate(32)"/><ellipse rx="27" ry="12" transform="rotate(-32)"/>
+<circle r="6" fill="#d5fd82" stroke="none"/></g>
+<g font-family="Arial, sans-serif" fill="#f6f5fc">
+<text x="118" y="74" font-size="18" letter-spacing="3">YEHAN NAMARATHNA</text>
+<text x="45" y="182" font-weight="bold" font-size="88" letter-spacing="-5">Second <tspan font-family="Georgia,serif" font-weight="normal" font-style="italic" fill="#bcacff">Look</tspan></text>
+<text x="52" y="243" font-size="26">Which predictions need a person?</text>
+<text x="52" y="310" font-size="18" fill="#d5fd82">424 for review</text>
+<text x="195" y="310" font-size="18" fill="#bfbccc">/</text>
+<text x="220" y="310" font-size="18" fill="#bfbccc">1,200 simulated predictions</text>
+<g transform="translate(554 274)">
+<path d="M0 0H600M0 -65H600M0 -130H600M0 -195H600" stroke="#353443" stroke-dasharray="4 4"/>
+<rect x="3" y="0" width="18" height="0" fill="url(#lav)"/><rect x="3" y="0" width="18" height="0" fill="#ff906e" rx="2"/>
+<rect x="27" y="0" width="18" height="0" fill="url(#lav)"/><rect x="27" y="0" width="18" height="0" fill="#ff906e" rx="2"/>
+<rect x="51" y="0" width="18" height="0" fill="url(#lav)"/><rect x="51" y="0" width="18" height="0" fill="#ff906e" rx="2"/>
+<rect x="75" y="-1.5" width="18" height="1.5" fill="url(#lav)"/><rect x="75" y="-1.5" width="18" height="0" fill="#ff906e" rx="2"/>
+<rect x="99" y="-1.5" width="18" height="1.5" fill="url(#lav)"/><rect x="99" y="-7.5" width="18" height="6" fill="#ff906e" rx="2"/>
+<rect x="123" y="0" width="18" height="0" fill="url(#lav)"/><rect x="123" y="-9" width="18" height="9" fill="#ff906e" rx="2"/>
+<rect x="147" y="-12" width="18" height="12" fill="url(#lav)"/><rect x="147" y="-30" width="18" height="18" fill="#ff906e" rx="2"/>
+<rect x="171" y="-4.5" width="18" height="4.5" fill="url(#lav)"/><rect x="171" y="-25.5" width="18" height="21" fill="#ff906e" rx="2"/>
+<rect x="195" y="-15" width="18" height="15" fill="url(#lav)"/><rect x="195" y="-39" width="18" height="24" fill="#ff906e" rx="2"/>
+<rect x="219" y="-15" width="18" height="15" fill="url(#lav)"/><rect x="219" y="-36" width="18" height="21" fill="#ff906e" rx="2"/>
+<rect x="243" y="-25.5" width="18" height="25.5" fill="url(#lav)"/><rect x="243" y="-54" width="18" height="28.5" fill="#ff906e" rx="2"/>
+<rect x="267" y="-33" width="18" height="33" fill="url(#lav)"/><rect x="267" y="-66" width="18" height="33" fill="#ff906e" rx="2"/>
+<rect x="291" y="-31.5" width="18" height="31.5" fill="url(#lav)"/><rect x="291" y="-58.5" width="18" height="27" fill="#ff906e" rx="2"/>
+<rect x="315" y="-39" width="18" height="39" fill="url(#lav)"/><rect x="315" y="-61.5" width="18" height="22.5" fill="#ff906e" rx="2"/>
+<rect x="339" y="-31.5" width="18" height="31.5" fill="url(#lav)"/><rect x="339" y="-64.5" width="18" height="33" fill="#ff906e" rx="2"/>
+<rect x="363" y="-33" width="18" height="33" fill="url(#lav)"/><rect x="363" y="-66" width="18" height="33" fill="#ff906e" rx="2"/>
+<rect x="387" y="-46.5" width="18" height="46.5" fill="url(#lav)"/><rect x="387" y="-76.5" width="18" height="30" fill="#ff906e" rx="2"/>
+<rect x="411" y="-55.5" width="18" height="55.5" fill="url(#lav)"/><rect x="411" y="-76.5" width="18" height="21" fill="#ff906e" rx="2"/>
+<rect x="435" y="-82.5" width="18" height="82.5" fill="url(#lav)"/><rect x="435" y="-109.5" width="18" height="27" fill="#ff906e" rx="2"/>
+<rect x="459" y="-124.5" width="18" height="124.5" fill="url(#lav)"/><rect x="459" y="-153" width="18" height="28.5" fill="#ff906e" rx="2"/>
+<rect x="483" y="-118.5" width="18" height="118.5" fill="url(#lav)"/><rect x="483" y="-144" width="18" height="25.5" fill="#ff906e" rx="2"/>
+<rect x="507" y="-150" width="18" height="150" fill="url(#lav)"/><rect x="507" y="-163.5" width="18" height="13.5" fill="#ff906e" rx="2"/>
+<rect x="531" y="-145.5" width="18" height="145.5" fill="url(#lav)"/><rect x="531" y="-160.5" width="18" height="15" fill="#ff906e" rx="2"/>
+<rect x="555" y="-190.5" width="18" height="190.5" fill="url(#lav)"/><rect x="555" y="-196.5" width="18" height="6" fill="#ff906e" rx="2"/>
+<rect x="579" y="-196.5" width="18" height="196.5" fill="url(#lav)"/><rect x="579" y="-201" width="18" height="4.5" fill="#ff906e" rx="2"/>
+<path d="M420 0V-202" stroke="#d5fd82" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="385" y="-232" width="70" height="30" rx="7" fill="#d5fd82"/>
+<text x="420" y="-211" text-anchor="middle" font-size="17" font-weight="bold" fill="#191921">70%</text>
+<g fill="#bfbccc" font-size="16"><text y="35">0%</text><text x="300" text-anchor="middle" y="35">Confidence</text><text x="600" text-anchor="end" y="35">100%</text></g>
+</g></g></svg>
