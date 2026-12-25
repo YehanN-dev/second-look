@@ -102,6 +102,13 @@ dialog .close{float:right;padding:0 9px;font-size:21px}
 dialog pre{padding:14px;background:#15151c;border-radius:8px;color:var(--green);overflow:auto;font:13px/1.7 var(--mono)}
 dialog .actions{margin-top:20px}
 #error{color:var(--coral)}
+button.storyLink{color:var(--purple);margin-top:7px;text-align:left}
+#story a{color:var(--green);font-size:inherit}
+.comparison{margin-top:20px;display:grid;gap:10px;color:#cecddc;font-size:14px}
+.comparison div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#15151c;padding:11px 14px;border-radius:9px}
+.comparison strong{font-size:20px;letter-spacing:-.5px;color:var(--green)}
+.comparison div+div strong{color:var(--coral)}
+#story .signature{font:italic 22px Georgia,serif;color:var(--purple)}
 @media(max-width:950px){
   .distribution,.control,.metrics div{padding:20px}
   .metrics{padding:0}

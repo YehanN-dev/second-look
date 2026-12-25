@@ -191,6 +191,7 @@ $('#prev').onclick = () => { page--; renderTable(); };
 $('#next').onclick = () => { page++; renderTable(); };
 $('#reset').onclick = () => loadRun(fashionRun());
 $('#help').onclick = () => $('#guide').showModal();
+$('#storyLink').onclick = () => $('#story').showModal();
 $('#upload').onclick = () => { text('#error',''); $('#importer').showModal(); };
 $('#sample').onclick = () => download(fashionRun(), 'second-look-sample');
 $('#export').onclick = () => download(results.queue, 'review-below-' + slider.value + 'pct');

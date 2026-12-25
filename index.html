@@ -23,6 +23,7 @@
     <div class="heading">
       <div>
         <h1>Prediction <em>review</em></h1>
+        <button class="storyLink quiet" id="storyLink">From DermaAI to fashion · Why I built this ↗</button>
         <div class="source"><span id="dataset">Fashion catalogue</span><span id="kind">Synthetic</span><span id="count"></span></div>
       </div>
       <div class="actions">
@@ -76,6 +77,19 @@
     </section>
     <footer><span>Built by <a href="https://github.com/YehanN-dev">Yehan Namarathna</a> · Sri Lanka</span><span>Processed in this tab. No uploads.</span></footer>
   </main>
+  <dialog id="story" aria-labelledby="storyTitle">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <h2 id="storyTitle">Why I built Second Look</h2>
+    <p>In my final year project, DermaAI, the overall accuracy went up after the last training step. One class got much worse. Both things were true at once.</p>
+    <div class="comparison">
+      <div>Overall accuracy<strong>61.7% → 64.2%</strong></div>
+      <div>Melanoma recall<strong>66.3% → 43.5%</strong></div>
+    </div>
+    <p>Those are results from my <a href="https://github.com/YehanN-dev/DermaAI_DiagnosticTool_PUSL3190/blob/main/MODEL_CARD.md" target="_blank" rel="noopener">academic model card ↗</a>. The model has no clinical validation. Its results are separate from the simulation here.</p>
+    <p>My <a href="https://github.com/YehanN-dev/Outfit-Recommendation-System" target="_blank" rel="noopener">outfit recommendation project ↗</a> gave me a familiar setting for a different experiment. Suppose a shop can check just 100 of 1,200 catalogue labels. Which errors will it still miss?</p>
+    <p>Try <b>Fit to limit</b>, then open <b>Missed errors</b>. Start with the most confident mistake. That’s the one I’d want to discuss with the team.</p>
+    <p class="signature">Yehan Namarathna</p>
+  </dialog>
   <dialog id="guide">
     <form method="dialog"><button aria-label="Close" class="close">×</button></form>
     <h2>How it works</h2>
